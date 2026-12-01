@@ -4,9 +4,15 @@
 - [Getting started](Getting-Started)
 - [Configuration](Configuration)
 - [Tools](Tools)
+- [MCP tools](MCP)
+- [Other agent frameworks](Frameworks)
+- [Document search](Retrieval)
+- [Sandbox](Sandbox)
+- [Evals](Evals)
 - [Autonomy and rules](Autonomy-and-Rules)
 - [Simulation](Simulation)
 - [Runs and recovery](Runs-and-Recovery)
+- [Deployment](Deployment)
 - [Models](Models)
 
 **Reference**

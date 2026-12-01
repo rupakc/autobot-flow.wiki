@@ -2,7 +2,7 @@
 
 **Describe a workflow in plain text. A team of AI agents plans it and runs it, and you decide what they can do on their own.**
 
-This wiki covers version 0.2.1, an early release. Config files and the Python API may change before 1.0. To try the interactive demos, visit the [project site](https://rupakc.github.io/autobot-flow/).
+This wiki covers version 0.8.0, an early release. Config files and the Python API may change before 1.0. To try the interactive demos, visit the [project site](https://rupakc.github.io/autobot-flow/).
 
 ## Start here
 
@@ -12,7 +12,11 @@ This wiki covers version 0.2.1, an early release. Config files and the Python AP
 | Write my own workflow | [Configuration](Configuration) and [Tools](Tools) |
 | Control what agents can do | [Autonomy and rules](Autonomy-and-Rules) |
 | Understand how it works | [Architecture](Architecture) and [Algorithms](Algorithms) |
+| Let agents search documents | [Document search](Retrieval) |
+| Run command or code tools with limits | [Sandbox](Sandbox) |
+| Score a workflow and search for a better plan | [Evals](Evals) |
 | Handle approvals, crashes and unknown results | [Runs and recovery](Runs-and-Recovery) |
+| Run it as a service or in a container | [Deployment](Deployment) |
 | Add it to a project | [Python API](Python-API), [Command line](Command-Line) and [Extending](Extending) |
 | See how it compares | [Comparison](Comparison) |
 | Fix a problem | [Troubleshooting](Troubleshooting) |
@@ -30,6 +34,18 @@ Models suggest what to do. Ordinary code checks it, decides whether it's allowed
 
 **Available:** planning, simulation, parallel runs, pause and resume, autonomy rules, usage limits, AI review, a command-line tool and a Python API. You can use your own Python functions as tools.
 
-**Not available yet:** MCP, document search (RAG), adapters for other agent frameworks, a sandbox, cloud deployment and automatic improvement from evals. See the [roadmap](Roadmap).
+**Also available:** MCP tools, as an optional extra (`pip install "autobot-flow[mcp]"`). See [MCP tools](MCP).
+
+**Also available:** document search. Agents can search files in the workflow folder with a built-in `retrieve` tool (word matching by default, optional embedding backends). See [Document search](Retrieval).
+
+**Also available:** a sandbox for command and code tools. They run as child processes under limits, with a throwaway working directory and a scrubbed environment. It is a resource and accident guard, not a security boundary. See [Sandbox](Sandbox).
+
+**Also available:** evals and hill climbing. Score the saved plan against cases in `autobot.evals.yaml`, and search plan text you mark as tunable. The search is a local search that can get stuck, a failed run scores 0, and it only writes a proposal that you adopt yourself. See [Evals](Evals).
+
+**Also available:** a service. `autobot-flow serve` runs the saved plan as an HTTP service with a queue that resumes after a restart. Actions that need a person are held and are never answered by the service. A Dockerfile and example Compose and Kubernetes files are included; the Kubernetes example is not tested on a live cluster. See [Deployment](Deployment).
+
+**Also available:** adapters for LangChain and the OpenAI Agents SDK, as optional extras (`langchain`, `openai-agents`). Use a LangChain chat model or tool in autobot-flow, or let LangChain, LangGraph and OpenAI Agents SDK agents call chosen autobot-flow tools through the same rules and records. Tested with fakes and offline against langchain-core 1.8.5 and openai-agents 0.26.1, not with a live provider. LangChain tools whose schemas use unsupported JSON Schema keywords (such as `pattern` or `oneOf`) are rejected when wrapped. See [Other agent frameworks](Frameworks).
+
+**Not available yet:** adapters for other frameworks (CrewAI, LlamaIndex and others), cloud-specific templates and Postgres. See the [roadmap](Roadmap).
 
 **Tested with real services:** only Claude Code. The other model connections have been tested with fake servers or commands. See [Models](Models).
